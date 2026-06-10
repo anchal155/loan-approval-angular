@@ -1,4 +1,4 @@
-import { IsString, IsNumber, IsEnum } from 'class-validator';
+import { IsString, IsNumber, IsEnum, IsOptional } from 'class-validator';
 
 export class LoanRequestDto {
   @IsString()
@@ -24,7 +24,8 @@ export class LoanDecisionDto {
   @IsEnum(['APPROVED', 'REJECTED'])
   status!: 'APPROVED' | 'REJECTED';
 
-  @IsNumber({ allowNaN: false, allowInfinity: false }, { nullable: true })
+  @IsOptional()
+  @IsNumber({ allowNaN: false, allowInfinity: false })
   interestRate!: number | null;
 
   @IsString()
