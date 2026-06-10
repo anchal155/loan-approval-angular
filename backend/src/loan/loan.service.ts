@@ -1,23 +1,46 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { LoanDecisionDto, LoanRequestDto } from './loan.dto';
 
 @Injectable()
 export class LoanService {
+  private readonly logger = new Logger(LoanService.name);
 
-  // TODO: this service has problems for Lab 1 to fix
-
+  /**
+   * Evaluates a loan request based on credit score and other factors.
+   * @param request The loan request to evaluate
+   * @returns LoanDecisionDto with approval status and interest rate if approved
+   * @throws BadRequestException if credit score is missing
+   */
   evaluate(request: LoanRequestDto): LoanDecisionDto {
-    console.log('Evaluating loan for:', request.applicantId); // bad practice
+    this.logger.log(`Evaluating loan for applicantId: ${request.applicantId}`);
 
     if (!request.creditScore) {
-      return { applicantId: request.applicantId, status: 'REJECTED', interestRate: null, reason: 'Credit score missing' };
+      throw new BadRequestException('Credit score is required');
     }
+
     if (request.creditScore >= 750) {
-      return { applicantId: request.applicantId, status: 'APPROVED', interestRate: 7.5, reason: 'Excellent profile' };
+      return {
+        applicantId: request.applicantId,
+        status: 'APPROVED',
+        interestRate: 7.5,
+        reason: 'Excellent profile'
+      };
     }
+
     if (request.creditScore >= 600) {
-      return { applicantId: request.applicantId, status: 'APPROVED', interestRate: 12.0, reason: 'Standard profile' };
+      return {
+        applicantId: request.applicantId,
+        status: 'APPROVED',
+        interestRate: 12.0,
+        reason: 'Standard profile'
+      };
     }
-    return { applicantId: request.applicantId, status: 'REJECTED', interestRate: null, reason: 'Credit score too low' };
+
+    return {
+      applicantId: request.applicantId,
+      status: 'REJECTED',
+      interestRate: null,
+      reason: 'Credit score too low'
+    };
   }
 }

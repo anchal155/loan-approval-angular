@@ -1,14 +1,32 @@
+import { IsString, IsNumber, IsEnum } from 'class-validator';
+
 export class LoanRequestDto {
-  applicantId: string | undefined;
-  requestedAmount: number | undefined;
-  creditScore: number | undefined;
-  annualIncome: number | undefined;
-  employmentStatus: string | undefined;
+  @IsString()
+  applicantId!: string;
+
+  @IsNumber()
+  requestedAmount!: number;
+
+  @IsNumber()
+  creditScore!: number;
+
+  @IsNumber()
+  annualIncome!: number;
+
+  @IsEnum(['SALARIED', 'SELF_EMPLOYED', 'UNEMPLOYED', 'RETIRED'])
+  employmentStatus!: string;
 }
 
 export class LoanDecisionDto {
-  applicantId: string | undefined;
-  status: 'APPROVED' | 'REJECTED' | undefined;
-  interestRate: number | null | undefined;
-  reason: string | undefined;
+  @IsString()
+  applicantId!: string;
+
+  @IsEnum(['APPROVED', 'REJECTED'])
+  status!: 'APPROVED' | 'REJECTED';
+
+  @IsNumber({ allowNaN: false, allowInfinity: false }, { nullable: true })
+  interestRate!: number | null;
+
+  @IsString()
+  reason!: string;
 }

@@ -6,6 +6,11 @@ import { LoanService } from './loan.service';
 export class LoanController {
   constructor(private readonly loanService: LoanService) {}
 
+  /**
+   * Evaluates a loan request and returns the decision.
+   * @param request The loan request DTO
+   * @returns LoanDecisionDto with approval status
+   */
   @Post('evaluate')
   evaluate(@Body() request: LoanRequestDto): LoanDecisionDto {
     return this.loanService.evaluate(request);
